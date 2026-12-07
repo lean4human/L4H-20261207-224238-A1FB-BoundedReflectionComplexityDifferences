@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The source starts positions at one. Lean index i corresponds to source position i+1. If a word exists, x 0 supplies an alphabet element.",
+      "clause": "finite-alphabet-and-word",
+      "conclusion": "For each chosen word satisfying the growth premise, the statement requires a bound on the differences at every length.",
+      "definitions": "Section 2 says “An alphabet is a finite set of elements called letters.” Fintype represents that set, and x takes one letter at each natural index.",
+      "dependencies": "The domain uses Mathlib Fintype and the natural numbers. Finite alphabets can be relabeled by Fin of their cardinality, so Type at universe zero covers all alphabet sizes.",
+      "hypotheses": "The domain requires finiteness and one-sidedness. There is no automaticity, recurrence, periodicity or reversal-closure premise.",
+      "nonvacuity": "A constant sequence over a singleton alphabet meets the growth premise, and every count is one.",
+      "quantifiers": "The universal quantifiers range over every finite alphabet and every one-sided infinite sequence of its letters.",
+      "scope_and_credit": "Section 1 begins “Given an infinite sequence x over a finite alphabet”. The general word convention comes from the five authors in §§1–2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Section 1 says “a unique factor of length 0; namely, the empty word.” The unique function Fin 0 → A occurs at i=0 and contributes exactly one.",
+      "clause": "occurring-factors-and-factor-count",
+      "conclusion": "The cardinality is the factor complexity ρₓ(n) defined in the introduction, where repeated occurrences contribute only one element.",
+      "definitions": "Section 2 calls a factor “one of its (finite and contiguous) subblocks.” Index k in Fin n reads x (i+k). Filtering the finite function space and taking its card counts distinct occurring words.",
+      "dependencies": "Fin, the finite function-space Fintype, classical decidability for occurrence, and Mathlib Finset.univ, filter and card implement the count.",
+      "hypotheses": "A finite alphabet makes Fin n → A finite. The occurrence test uses all natural starts in x, starting with zero.",
+      "nonvacuity": "For every length there is a factor beginning at i=0, even when x is a constant word.",
+      "quantifiers": "For each natural length n, a candidate word occurs exactly when some natural starting index i realizes it.",
+      "scope_and_credit": "The introduction and §2 of arXiv:2406.09302v4 supply the ordinary factor complexity and occurrence conventions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At lengths zero and one reversal fixes every word. At other lengths a palindromic word is likewise its own reversal.",
+      "clause": "reversal-equivalence",
+      "conclusion": "Fin.rev is an involution, so equality or reversal is reflexive, symmetric and transitive, also after restriction to the occurring factors.",
+      "definitions": "Definition 1 says “Two finite words u and v are reflectively equivalent if v = u or v = uᴿ.” Its position m+1−i matches Fin.rev at zero-based position i−1.",
+      "dependencies": "Only equality, function composition and the reversal of Fin indices are used to define the relation.",
+      "hypotheses": "Both words have domain Fin n. Occurrence of the reversed word is irrelevant to defining the relation.",
+      "nonvacuity": "Over a binary alphabet the words 01 and 10 exhibit the reversal branch of the disjunction.",
+      "quantifiers": "The relation is evaluated for words of the same fixed length n, which is enough since equality and reversal preserve length.",
+      "scope_and_credit": "Equation for reversal and the reflection equivalence are the five authors’ Definition 1 in the pinned paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There is one class at length zero. A palindrome forms a singleton, as does a factor whose distinct reversal is absent. Two occurring reverse mates share one class.",
+      "clause": "reflection-class-count",
+      "conclusion": "The quotient is finite because the occurring factor subtype surjects onto it. Nat.card therefore counts the classes, including singleton and two-element classes.",
+      "definitions": "Definition 3 says it counts “distinct length-n factors of x, up to equivalence by ∼ᵣ.” Quot by the restricted involution relation identifies exactly those factors.",
+      "dependencies": "This definition uses the factor finset, the reflection relation, Lean Quot and Mathlib Nat.card on the finite quotient.",
+      "hypotheses": "The subtype includes only actual factors. A reversal that does not occur adds no element and requires no closure hypothesis.",
+      "nonvacuity": "In 0111… the length-two factors are 01 and 11. Both contribute one class, even though the reverse of 01 is absent.",
+      "quantifiers": "For each length n, the quotient ranges over the finite subtype of occurring factors of x of that length.",
+      "scope_and_credit": "Definition 3 fixes the count for general words. The distinction between reflected and unreflected factors also appears in §3 of the source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The +1 allows the required count ρₓ(0)=1, and forces any feasible C to be positive without an extra hypothesis.",
+      "clause": "linear-growth",
+      "conclusion": "Conversely, C(n+1) ≤ 2Cn for n≥1, which yields O(n), so the global affine bound expresses precisely the source growth premise.",
+      "definitions": "The phrase “of at most linear factor complexity” in §3 is an O(n) upper bound on the nonnegative count ρₓ. Lean expresses it with C(n+1).",
+      "dependencies": "This normalization needs only the factor count, natural arithmetic and a finite maximum for the initial segment.",
+      "hypotheses": "Given an eventual O(n) bound, take C at least the original coefficient rounded up and at least the finitely many initial counts, including ρₓ(0).",
+      "nonvacuity": "A constant word has ρₓ(n)=1 for every n and satisfies the antecedent with C=1.",
+      "quantifiers": "The antecedent chooses one natural coefficient C for the current word before quantifying over all natural lengths n.",
+      "scope_and_credit": "The antecedent is the first sentence of Conjecture 28, and its meaning is unchanged by the affine normalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The step n=0 compares rₓ(1) to the one empty reflection class. Later negative steps, such as those in source Example 16, are represented before taking magnitude.",
+      "clause": "signed-uniform-bound",
+      "conclusion": "The source says “Then rₓ(n + 1) − rₓ(n) is bounded for all n ≥ 0.” Absolute boundedness expresses the signed assertion, even if bounded is read as upper bounded in light of Theorem 30.",
+      "definitions": "Theorem 30 gives rₓ(n)≤rₓ(n+1)+1. The consecutive counts are coerced to ℤ before subtraction, then Int.natAbs takes the absolute magnitude.",
+      "dependencies": "The target uses the defined reflection count, integer subtraction and Int.natAbs. Theorem 30 explains the reading of the source and is not a Lean axiom or import.",
+      "hypotheses": "The only substantive hypothesis of Conjecture 28 is the preceding linear-growth condition. Theorem 30 also supplies the lower bound −1 without that condition.",
+      "nonvacuity": "A constant word satisfies the hypothesis and admits B=0. In general the universal quantifier tests each n rather than an eventual tail.",
+      "quantifiers": "The existential B follows the choice of alphabet and word and the growth premise. A single B is required for all lengths, including zero.",
+      "scope_and_credit": "The five authors pose the boundedness assertion. The following “Hence, in particular” concerns automaticity and is outside the explicitly located assertion. The TrureTuring theorem is later proof credit for the boundedness assertion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "be08147029814568ce5b9330915a9a6eb5a244b536dea8e1e2cb6c126755b3f6",
+  "repository": "lean4human/L4H-20261207-224238-A1FB-BoundedReflectionComplexityDifferences",
+  "reviewer_operation": "site-review-ArktHSzsZdxTprRm7-DDE1h9xHxqeusJck9tURy1n_g",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I read the conjecture at arXiv:2406.09302v4 §3, pp. 14–15, and checked the conventions against the introduction, §2, Definitions 1 and 3, and Theorem 30. The two boundedness sentences govern all finite alphabets, all one-sided words, the single growth premise and every n≥0. All these clauses appear in the frozen manuscript and in the exact Lean bytes. The next sentence starts “Hence, in particular” and concerns a consequence for (generalized) automatic words. The manuscript locates only the preceding boundedness assertion, so that further consequence does not form an omitted clause of the registered proposition. The original paper discusses the uniformly recurrent case and proves the universal lower bound. The later reversal-closed proof is a restricted result. The pinned TrureTuring theorem gives the full boundedness proof separately from source admission.",
+  "source_digest": "a9dafa41db7674dfcca6730f357064aff30f1c895c9478293403f5ae6338fc7b",
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "该猜想考察线性因子复杂度是否能控制反射复杂度在相邻长度间的变化，也涵盖某些因子只以一种方向出现的无限词。"
         }
       },
+      "review": {
+        "boundary_cases": "At n=0 the unique empty factor gives ρₓ(0)=rₓ(0)=1. At n=1 reversal fixes every factor. Palindromes and unpaired occurring factors give singleton classes and two distinct occurring reversals share a class. Signed subtraction accounts for decreases.",
+        "correspondence": {
+          "conclusion": "Target.lean lines 28–30 assert one natural magnitude bound for all consecutive integer differences for the word. Theorem 30 gives the universal lower bound −1, so magnitude boundedness is also equivalent to an upper bound.",
+          "correspondence": "Shift source position j to Lean position j−1. Then x(i+k) realizes exactly the contiguous blocks, Fin.rev implements the same reversal, and the finite quotient counts all and only classes of occurring factors.",
+          "definitions": "The introduction and §2 define the finite alphabet, contiguous factors, distinct factor count and empty factor. Definitions 1 and 3 specify reversal and counting the equivalence classes of actual factors. Target.lean lines 4–22 implement these objects.",
+          "hypotheses": "Target.lean lines 26–27 quantify over finite alphabets and natural-indexed words with the single at-most-linear premise. Enlarging the growth coefficient absorbs the finitely many initial values, and n+1≤2n for n≥1 gives the converse.",
+          "reviewer": "site-review-ArktHSzsZdxTprRm7-DDE1h9xHxqeusJck9tURy1n_g",
+          "scope": "The source locator fixes the boundedness assertion of Conjecture 28. The paper continues “Hence, in particular, if x is (generalized) automatic, so is (rₓ(n + 1) − rₓ(n))ₙ≥₀.” The stated scope ends before this consequence about generalized automatic sequences and before Conjecture 29.",
+          "source_statement": "arXiv:2406.09302v4 §3, printed p. 15, Conjecture 28, first two sentences (mathematical typography normalized): “Let x be a sequence of at most linear factor complexity. Then rₓ(n + 1) − rₓ(n) is bounded for all n ≥ 0.”"
+        },
+        "dependencies": "The frozen proposition imports Mathlib and defines its five mathematical objects in the target file. The statement has no dependency on the TrureTuring proof or on an assumed complexity theorem.",
+        "domains": "The alphabet is a finite type in universe zero, which can realize any finite alphabet by relabeling. Words are one-sided functions from ℕ. Factor lengths and starts are natural, difference values are integer and the bounds are natural.",
+        "evidence": {
+          "audit_sha256": "06f51fe8f0d85dfdba4ee009a4c42922827b90cfbc52c66c50bdcf202f9f61fc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "be08147029814568ce5b9330915a9a6eb5a244b536dea8e1e2cb6c126755b3f6"
+        },
+        "nonvacuity": "A singleton alphabet with a constant word satisfies the linear bound with C=1. The binary word 0111… satisfies it with C=1 as well, and supplies factors whose reverse does not occur.",
+        "preparer": "site-publication-a067c56af6958988f94f7a4ff208c9a219f66e1b",
+        "reviewer": "site-review-ArktHSzsZdxTprRm7-DDE1h9xHxqeusJck9tURy1n_g",
+        "source_sha256": "a9dafa41db7674dfcca6730f357064aff30f1c895c9478293403f5ae6338fc7b",
+        "target_digest": "aea9089cc22212bc9e69bdadd42a984829eec12de657fbd8aa2b2180543f9da0"
+      },
       "source": {
         "authors": [
           "Jean-Paul Allouche",
@@ -38,7 +62,7 @@
         "revision": "a067c56af6958988f94f7a4ff208c9a219f66e1b",
         "sha256": "a9dafa41db7674dfcca6730f357064aff30f1c895c9478293403f5ae6338fc7b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "aea9089cc22212bc9e69bdadd42a984829eec12de657fbd8aa2b2180543f9da0"
     }
   }
