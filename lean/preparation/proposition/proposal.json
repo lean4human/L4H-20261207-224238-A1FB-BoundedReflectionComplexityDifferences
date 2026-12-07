@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $x=(x_i)_{i\\ge 0}$ be a one-sided infinite word over a finite alphabet.",
+      "id": "finite-alphabet-and-word",
+      "lean_fragment": "  ∀ (A : Type) [Fintype A] (x : ℕ → A),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\rho_x(n)$ for the number of distinct contiguous length-$n$ factors of $x$.",
+      "id": "occurring-factors-and-factor-count",
+      "lean_fragment": "def ReflectionComplexity.factor {A : Type*} (x : ℕ → A) (n i : ℕ) : Fin n → A :=\n  fun k => x (i + k)\n\n/-- The distinct length-`n` factors that occur in the word. -/\nnoncomputable def ReflectionComplexity.factors {A : Type*} [Fintype A] (x : ℕ → A) (n : ℕ) :\n    Finset (Fin n → A) := by\n  classical\n  exact Finset.univ.filter fun w => ∃ i, w = ReflectionComplexity.factor x n i\n\ndef ReflectionComplexity.reflectivelyEquivalent {A : Type*} {n : ℕ} (u v : Fin n → A) : Prop :=\n  v = u ∨ v = u ∘ Fin.rev\n\nnoncomputable def ReflectionComplexity.factorComplexity {A : Type*} [Fintype A] (x : ℕ → A) (n : ℕ) : ℕ :=\n  (ReflectionComplexity.factors x n).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "where $u$ and $v$ are equivalent if $v=u$ or $v=u^R$, with $u^R$ obtained by reversing the order of the letters of $u$.",
+      "id": "reversal-equivalence",
+      "lean_fragment": "def ReflectionComplexity.reflectivelyEquivalent {A : Type*} {n : ℕ} (u v : Fin n → A) : Prop :=\n  v = u ∨ v = u ∘ Fin.rev",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $r_x(n)$ for the number of classes of these factors under reflection equivalence",
+      "id": "reflection-class-count",
+      "lean_fragment": "noncomputable def ReflectionComplexity.reflectionComplexity {A : Type*} [Fintype A] (x : ℕ → A) (n : ℕ) : ℕ :=\n  Nat.card (Quot (fun u v : ↥(ReflectionComplexity.factors x n) =>\n    ReflectionComplexity.reflectivelyEquivalent u.val v.val))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The growth assumption is represented by the existence of $C\\in\\mathbb{N}$ with $\\rho_x(n)\\le C(n+1)$ for every $n\\ge0$.",
+      "id": "linear-growth",
+      "lean_fragment": "    (∃ C : ℕ, ∀ n : ℕ, ReflectionComplexity.factorComplexity x n ≤ C * (n + 1)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$|r_x(n+1)-r_x(n)|\\le B\\qquad\\text{for all }n\\ge 0.$$\nThe bound may depend on $x$.",
+      "id": "signed-uniform-bound",
+      "lean_fragment": "      ∃ B : ℕ, ∀ n : ℕ,\n        Int.natAbs ((ReflectionComplexity.reflectionComplexity x (n + 1) : ℤ) -\n          (ReflectionComplexity.reflectionComplexity x n : ℤ)) ≤ B",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a067c56af6958988f94f7a4ff208c9a219f66e1b",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the boundedness of signed reflection increments for every one-sided infinite word over a finite alphabet with at most linear factor complexity.",
+      "credit": "Jean-Paul Allouche, John M. Campbell, Shuo Li, Jeffrey Shallit and Manon Stipulanti posed the assertion as Conjecture 26 in arXiv:2406.09302v1 and as Conjecture 28 in v4. Their Theorem 30 gives the lower bound −1. Dvořáková and Pelantová prove the reversal-closed case in arXiv:2511.12358v1 §6. The general boundedness proof in TrureTuring is AlloucheReflectionComplexityConjecture28.result at 5946c2135a8058501e3e5253290a7f766ae1443c.",
+      "motivation": "At most linear growth controls how many contiguous blocks occur. The conjecture asks whether this forces uniformly bounded changes when those blocks are counted up to reversal.",
+      "statement": "Let $x=(x_i)_{i\\ge 0}$ be a one-sided infinite word over a finite alphabet. Write $\\rho_x(n)$ for the number of distinct contiguous length-$n$ factors of $x$. Write $r_x(n)$ for the number of classes of these factors under reflection equivalence, where $u$ and $v$ are equivalent if $v=u$ or $v=u^R$, with $u^R$ obtained by reversing the order of the letters of $u$. At length zero the sole factor is the empty word.\n\nThe conjecture asserts that if $\\rho_x(n)=O(n)$ as $n\\to\\infty$, then the signed first differences of $r_x$ are bounded. Equivalently, there exists $B\\in\\mathbb{N}$ such that\n$$|r_x(n+1)-r_x(n)|\\le B\\qquad\\text{for all }n\\ge 0.$$\nThe bound may depend on $x$.",
+      "title": "Allouche, Campbell, Li, Shallit and Stipulanti’s Conjecture 28 on bounded reflection complexity differences"
+    },
+    "zh": {
+      "contribution": "Lean 题面对任意有限字母表上的一侧无限词陈述有符号反射复杂度差分的有界性，涵盖长度零。",
+      "credit": "Jean-Paul Allouche、John M. Campbell、Shuo Li、Jeffrey Shallit 与 Manon Stipulanti 在 arXiv:2406.09302v1 的猜想 26 提出同一断言，v4 将其编号改为猜想 28。原论文定理 30 给出差分的下界 −1。Dvořáková 与 Pelantová 在 arXiv:2511.12358v1 第 6 节证明反转封闭情形。TrureTuring 在固定提交 5946c2135a8058501e3e5253290a7f766ae1443c 的 AlloucheReflectionComplexityConjecture28.result 证明一般的有界性断言。",
+      "motivation": "因子复杂度至多线性增长时，猜想询问按逆序识别因子之后，相邻长度的等价类数之差是否有统一上界。",
+      "statement": "设 $x=(x_i)_{i\\ge0}$ 是有限字母表上的一侧无限词。用 $\\rho_x(n)$ 表示 $x$ 中相异的长度为 $n$ 的连续因子数，用 $r_x(n)$ 表示这些因子按反射等价关系划分所得的等价类数。若 $v=u$ 或 $v=u^R$，则 $u$ 与 $v$ 反射等价，其中 $u^R$ 由 $u$ 的字母逆序排列得到。长度为零的唯一因子是空词。\n\n猜想断言，若 $n\\to\\infty$ 时 $\\rho_x(n)=O(n)$，则 $r_x$ 的有符号一阶差分有界。等价地，存在 $B\\in\\mathbb{N}$，使得\n$$|r_x(n+1)-r_x(n)|\\le B\\qquad\\text{对所有 }n\\ge0.$$\n上界可以依赖于 $x$。",
+      "title": "Allouche、Campbell、Li、Shallit 与 Stipulanti 猜想 28：反射复杂度一阶差分的有界性"
+    }
+  },
+  "repository": "lean4human/L4H-20261207-224238-A1FB-BoundedReflectionComplexityDifferences",
+  "review_scope": {
+    "boundary_cases": "At n=0 the unique empty factor gives ρₓ(0)=rₓ(0)=1. At n=1 reversal fixes every factor. Palindromes and unpaired occurring factors give singleton classes and two distinct occurring reversals share a class. Signed subtraction accounts for decreases.",
+    "correspondence": {
+      "conclusion": "Target.lean lines 28–30 assert one natural magnitude bound for all consecutive integer differences for the word. Theorem 30 gives the universal lower bound −1, so magnitude boundedness is also equivalent to an upper bound.",
+      "correspondence": "Shift source position j to Lean position j−1. Then x(i+k) realizes exactly the contiguous blocks, Fin.rev implements the same reversal, and the finite quotient counts all and only classes of occurring factors.",
+      "definitions": "The introduction and §2 define the finite alphabet, contiguous factors, distinct factor count and empty factor. Definitions 1 and 3 specify reversal and counting the equivalence classes of actual factors. Target.lean lines 4–22 implement these objects.",
+      "hypotheses": "Target.lean lines 26–27 quantify over finite alphabets and natural-indexed words with the single at-most-linear premise. Enlarging the growth coefficient absorbs the finitely many initial values, and n+1≤2n for n≥1 gives the converse.",
+      "reviewer": "site-review-ArktHSzsZdxTprRm7-DDE1h9xHxqeusJck9tURy1n_g",
+      "scope": "The source locator fixes the boundedness assertion of Conjecture 28. The paper continues “Hence, in particular, if x is (generalized) automatic, so is (rₓ(n + 1) − rₓ(n))ₙ≥₀.” The stated scope ends before this consequence about generalized automatic sequences and before Conjecture 29.",
+      "source_statement": "arXiv:2406.09302v4 §3, printed p. 15, Conjecture 28, first two sentences (mathematical typography normalized): “Let x be a sequence of at most linear factor complexity. Then rₓ(n + 1) − rₓ(n) is bounded for all n ≥ 0.”"
+    },
+    "dependencies": "The frozen proposition imports Mathlib and defines its five mathematical objects in the target file. The statement has no dependency on the TrureTuring proof or on an assumed complexity theorem.",
+    "domains": "The alphabet is a finite type in universe zero, which can realize any finite alphabet by relabeling. Words are one-sided functions from ℕ. Factor lengths and starts are natural, difference values are integer and the bounds are natural.",
+    "nonvacuity": "A singleton alphabet with a constant word satisfies the linear bound with C=1. The binary word 0111… satisfies it with C=1 as well, and supplies factors whose reverse does not occur.",
+    "preparer": "site-publication-a067c56af6958988f94f7a4ff208c9a219f66e1b",
+    "reviewer": "site-review-ArktHSzsZdxTprRm7-DDE1h9xHxqeusJck9tURy1n_g",
+    "source_sha256": "a9dafa41db7674dfcca6730f357064aff30f1c895c9478293403f5ae6338fc7b",
+    "target_digest": "aea9089cc22212bc9e69bdadd42a984829eec12de657fbd8aa2b2180543f9da0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jean-Paul Allouche",
+      "John M. Campbell",
+      "Shuo Li",
+      "Jeffrey Shallit",
+      "Manon Stipulanti"
+    ],
+    "locator": "§3, Conjecture 28 (p. 15), the boundedness assertion. Definitions 1 and 3 and §2 give the conventions.",
+    "path": "README.md",
+    "prior_credit": "The five authors posed the assertion as Conjecture 26 in the June 2024 preprint and Conjecture 28 in v4. The source discusses the uniformly recurrent case and proves the universal lower bound of −1 in Theorem 30. Dvořáková and Pelantová give the reversal-closed case in §6 of their paper. The TrureTuring declaration AlloucheReflectionComplexityConjecture28.result proves the full boundedness assertion.",
+    "revision": "a067c56af6958988f94f7a4ff208c9a219f66e1b",
+    "sha256": "a9dafa41db7674dfcca6730f357064aff30f1c895c9478293403f5ae6338fc7b"
+  },
+  "source_digest": "a9dafa41db7674dfcca6730f357064aff30f1c895c9478293403f5ae6338fc7b",
+  "sources": {
+    "README.md": {
+      "sha256": "a9dafa41db7674dfcca6730f357064aff30f1c895c9478293403f5ae6338fc7b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The length-`n` factor beginning at index `i` of a one-sided infinite word. -/\ndef ReflectionComplexity.factor {A : Type*} (x : ℕ → A) (n i : ℕ) : Fin n → A :=\n  fun k => x (i + k)\n\n/-- The distinct length-`n` factors that occur in the word. -/\nnoncomputable def ReflectionComplexity.factors {A : Type*} [Fintype A] (x : ℕ → A) (n : ℕ) :\n    Finset (Fin n → A) := by\n  classical\n  exact Finset.univ.filter fun w => ∃ i, w = ReflectionComplexity.factor x n i\n\ndef ReflectionComplexity.reflectivelyEquivalent {A : Type*} {n : ℕ} (u v : Fin n → A) : Prop :=\n  v = u ∨ v = u ∘ Fin.rev\n\nnoncomputable def ReflectionComplexity.factorComplexity {A : Type*} [Fintype A] (x : ℕ → A) (n : ℕ) : ℕ :=\n  (ReflectionComplexity.factors x n).card\n\n/-- Count reflection classes of the occurring factors. -/\nnoncomputable def ReflectionComplexity.reflectionComplexity {A : Type*} [Fintype A] (x : ℕ → A) (n : ℕ) : ℕ :=\n  Nat.card (Quot (fun u v : ↥(ReflectionComplexity.factors x n) =>\n    ReflectionComplexity.reflectivelyEquivalent u.val v.val))\n\n/-- Conjecture 28, boundedness of the signed first difference. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (A : Type) [Fintype A] (x : ℕ → A),\n    (∃ C : ℕ, ∀ n : ℕ, ReflectionComplexity.factorComplexity x n ≤ C * (n + 1)) →\n      ∃ B : ℕ, ∀ n : ℕ,\n        Int.natAbs ((ReflectionComplexity.reflectionComplexity x (n + 1) : ℤ) -\n          (ReflectionComplexity.reflectionComplexity x n : ℤ)) ≤ B\n",
+    "state": "preparing",
+    "target_digest": "aea9089cc22212bc9e69bdadd42a984829eec12de657fbd8aa2b2180543f9da0"
+  },
+  "target_id": "proposition"
+}
